@@ -1,0 +1,125 @@
+/* =========================================
+   CSS Art: The Soft Organic Clover
+   ========================================= */
+
+#clover-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    /* Breathing animation */
+}
+
+.clover-breathing {
+    animation: floatBreathe 4s ease-in-out infinite;
+}
+
+@keyframes floatBreathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.02); }
+}
+
+/* SVG Stem — positioned so the path top aligns with clover center */
+.stem {
+    position: absolute;
+    top: calc(50% + 4px);   /* just below the leaf tips */
+    left: calc(50% - 22px); /* centers the 44px-wide SVG on clover center */
+    width: 44px;
+    height: 205px;
+    overflow: visible;
+    z-index: 1;
+}
+
+.leaf-wrapper {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    top: 50%;
+    left: 50%;
+    transform-origin: 50% 100%;
+    z-index: 2;
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+}
+
+/* Positioning the 4 leaves — slightly inward so tips meet at center */
+.leaf-wrapper:nth-child(1) { transform: translate(-50%, -92%) rotate(45deg); }
+.leaf-wrapper:nth-child(2) { transform: translate(-50%, -92%) rotate(135deg); }
+.leaf-wrapper:nth-child(3) { transform: translate(-50%, -92%) rotate(225deg); }
+.leaf-wrapper:nth-child(4) { transform: translate(-50%, -92%) rotate(315deg); }
+
+.leaf {
+    width: 100%;
+    height: 100%;
+    /* True heart shape — tip at very bottom-center (clover core) */
+    clip-path: path("M 60 120 C 55 108, 4 76, 4 42 C 4 8, 32 4, 47 16 C 52 20, 57 28, 60 36 C 63 28, 68 20, 73 16 C 88 4, 116 8, 116 42 C 116 76, 65 108, 60 120 Z");
+    background:
+        radial-gradient(ellipse 55% 38% at 50% 28%, rgba(185, 225, 140, 0.85) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 100% at 50% 10%, #8fc855 0%, #5a9630 45%, #2e6010 100%);
+    transition: transform 0.6s ease, filter 0.3s ease;
+    filter: drop-shadow(0 6px 14px rgba(30, 70, 10, 0.25));
+    position: relative;
+}
+
+/* Soft vein line */
+.leaf::after {
+    content: '';
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 55%;
+    background: linear-gradient(to top, rgba(255,255,255,0.45), transparent);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* Specular highlight blob */
+.leaf::before {
+    content: '';
+    position: absolute;
+    top: 12%;
+    left: 26%;
+    width: 28%;
+    height: 22%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.55) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.leaf-wrapper:hover .leaf {
+    transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 8px 20px rgba(58, 90, 37, 0.3));
+}
+
+/* =========================================
+   Leaf Interaction States
+   ========================================= */
+
+/* When a leaf is clicked, it enters the 'reading' state */
+.leaf-wrapper.reading {
+    z-index: 100;
+    /* We override the transform via JS to move it to center of screen */
+}
+
+.leaf-wrapper.reading .leaf {
+    /* Flip effect and scale huge to fill screen */
+    transform: rotateY(180deg) scale(4);
+    /* Make the back look like paper/light green */
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #e6f0db 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.leaf-wrapper.reading .leaf::after {
+    display: none; /* Hide vein */
+}
+
+/* Fading away completely */
+.leaf-wrapper.fading {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) !important; /* Overrides inline JS transform */
+    pointer-events: none;
+    transition: all 1s ease-in;
+}
+
+

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy 3 Monthsary ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Prompt:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/clover.css">
+    <link rel="stylesheet" href="styles/finale.css">
+    <link rel="stylesheet" href="styles/blessing.css">
+</head>
+
+<body>
+
+    <!-- Orientation Lock Overlay (Landscape) -->
+    <div id="orientation-lock">
+        <div class="lock-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <h2>Please rotate your device</h2>
+            <p>Portrait mode is required for the best experience.</p>
+        </div>
+    </div>
+
+    <!-- Entrance Overlay -->
+    <div id="entrance-overlay">
+        <button id="open-btn" class="glass-btn">Click to Open Your Gift</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="assets/her.mp3" loop></audio>
+
+    <!-- Mute / Unmute Button -->
+    <button id="mute-btn" class="mute-btn" aria-label="Toggle music">
+        <svg id="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- Main Clover Interaction Stage -->
+    <main id="stage">
+        <div id="clover-container" class="clover-breathing">
+            <div class="leaf-wrapper" data-index="0">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper" data-index="1">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper" data-index="2">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper" data-index="3">
+                <div class="leaf"></div>
+            </div>
+            <!-- SVG curved stem — cubic bezier starts bending from 20% top -->
+            <svg class="stem" viewBox="0 0 44 205" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1e4a08" />
+                        <stop offset="35%" stop-color="#5aaa1a" />
+                        <stop offset="65%" stop-color="#4a8a1a" />
+                        <stop offset="100%" stop-color="#1e4a08" />
+                    </linearGradient>
+                </defs>
+                <!-- M 22 0: start at top center -->
+                <!-- C 34 40: first control pulls right at 20% height → curve starts early -->
+                <!-- 30 120: second control sustains the arc -->
+                <!-- 22 205: end slightly back to center -->
+                <path d="M 22 0 C 34 40, 30 120, 22 205" stroke="url(#stemGrad)" stroke-width="7" fill="none"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+    </main>
+
+    <!-- Message Reading Overlay -->
+    <div id="message-overlay">
+        <div class="message-card">
+            <p id="message-text"></p>
+            <button id="close-msg-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Grand Finale Stage -->
+    <div id="finale-stage">
+        <div id="pristine-clover">
+            <div class="leaf-wrapper">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper">
+                <div class="leaf"></div>
+            </div>
+            <div class="leaf-wrapper">
+                <div class="leaf"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div id="particle-container"></div>
+        <h1 id="finale-text">Happy 3 Monthsary </h1>
+    </div>
+
+    <!-- Blessing Page (shown after finale) -->
+    <div id="blessing-page">
+        <div class="blessing-inner">
+            <!-- New premium CSS clover -->
+            <div class="premium-clover" id="blessing-clover">
+                <div class="petal petal-1">
+                    <div class="petal-inner"></div>
+                    <div class="petal-shine"></div>
+                    <div class="petal-vein"></div>
+                </div>
+                <div class="petal petal-2">
+                    <div class="petal-inner"></div>
+                    <div class="petal-shine"></div>
+                    <div class="petal-vein"></div>
+                </div>
+                <div class="petal petal-3">
+                    <div class="petal-inner"></div>
+                    <div class="petal-shine"></div>
+                    <div class="petal-vein"></div>
+                </div>
+                <div class="petal petal-4">
+                    <div class="petal-inner"></div>
+                    <div class="petal-shine"></div>
+                    <div class="petal-vein"></div>
+                </div>
+                <div class="clover-core"></div>
+                <div class="premium-stem"></div>
+            </div>
+
+            <!-- Blessing text -->
+            <div class="blessing-words">
+                <h2 class="blessing-title">Happy 3 Monthsary</h2>
+                <p class="blessing-subtitle">รักแฟนนะคับบ ♡ </p>
+            </div>
+
+            <!-- Tiltable openable letter -->
+            <div class="letter-wrap" id="letter-wrap">
+                <div class="envelope" id="envelope">
+                    <div class="env-body">
+                        <div class="env-flap" id="env-flap"></div>
+                        <div class="env-pocket"></div>
+                        <div class="env-shine"></div>
+                        <span class="open-hint">กดเพื่อเปิด 💌</span>
+                    </div>
+                    <!-- Letter card that slides out -->
+                    <div class="letter-card" id="letter-card">
+                        <div class="letter-content">
+                            <p class="letter-date">11 พฤษภาคม 2026 ♡</p>
+                            <p class="letter-body">
+                                ถึง แฟนคนเก่งของเค้า ♡,<br><br>
+
+                                สรุปแล้ว 3 เดือนที่ผ่านมามันมีความหมายสำหรับเค้ามากเลยนะ<br>
+                                ขอบคุณที่ร่วมสร้าง story มาด้วยกัน ทั้งตอนที่มีความสุข ผ่านเรื่องราวดีๆ<br>
+                                และตอนที่ผ่านเรื่องร้ายๆ มาด้วยกัน ขอบคุณที่ไม่ปล่อยมือกันไปไหน<br><br>
+
+                                ไม่ว่าวันข้างหน้าจะเจออะไร แค่มีแฟนอยู่ข้างๆ
+                                เค้าก็รู้สึกอบอุ่นและมีกำลังใจสู้ต่อแล้วคับ<br><br>
+
+                                อยู่เป็นความสุข ความสบายใจ และอยู่ดูแลกันแบบนี้ไปนานๆ เลยนะ<br>
+                                รักแฟนเสมอและตลอดไปนะคับ ♡<br><br>
+
+
+                                <span class="letter-sign">To forever and beyond with you,<br>Your boy ♡</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/main.js"></script>
+
+</body>
+
+</html>

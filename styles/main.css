@@ -1,0 +1,236 @@
+:root {
+    --bg-color: #F9F6F0; /* Off-white / Rice */
+    --leaf-green: #8ab661; /* Soft matcha */
+    --dark-green: #3a5a25; /* Forest green */
+    --stem-green: #688e44;
+    --text-color: #2c3e1e;
+    --font-sans: 'Prompt', sans-serif;
+    --font-script: 'Charm', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    overflow: hidden; /* Prevent scrolling */
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   Orientation Lock (Mobile Portrait First)
+   ========================================= */
+#orientation-lock {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+@media (orientation: landscape) {
+    #orientation-lock {
+        display: flex;
+    }
+}
+
+.lock-content svg {
+    width: 80px;
+    height: 80px;
+    color: var(--dark-green);
+    margin-bottom: 1.5rem;
+    animation: rotatePhone 2s ease-in-out infinite;
+}
+
+@keyframes rotatePhone {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+    100% { transform: rotate(-90deg); }
+}
+
+.lock-content h2 {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-green);
+}
+
+.lock-content p {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+/* =========================================
+   Entrance Overlay
+   ========================================= */
+#entrance-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(138, 182, 97, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--dark-green);
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover, .glass-btn:active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(138, 182, 97, 0.2);
+}
+
+/* =========================================
+   Main Stage
+   ========================================= */
+#stage {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* =========================================
+   Message Reading Overlay
+   ========================================= */
+#message-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: transparent;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+#message-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.message-card {
+    background: transparent;
+    padding: 2.5rem 2rem;
+    width: 85%;
+    max-width: 350px;
+    text-align: center;
+    border: none;
+    box-shadow: none;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#message-overlay.active .message-card {
+    transform: translateY(0) scale(1);
+}
+
+#message-text {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--dark-green);
+    margin-bottom: 2rem;
+    white-space: pre-wrap;
+}
+
+#close-msg-btn {
+    background: var(--leaf-green);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(138, 182, 97, 0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+
+#close-msg-btn:active {
+    transform: scale(0.95);
+    background: var(--dark-green);
+}
+
+/* =========================================
+   Mute Button
+   ========================================= */
+.mute-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1200;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(138, 182, 97, 0.3);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--dark-green);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, background 0.2s ease, opacity 0.4s ease;
+    /* Start hidden */
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mute-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mute-btn:active {
+    transform: scale(0.9);
+    background: rgba(255,255,255,0.75);
+}
+
+.mute-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
